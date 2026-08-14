@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { OrderIcon } from "@/components/ui/OrderIcon";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { reservationSchema } from "@/lib/validation";
-import { reservationLinks } from "@/lib/data";
+import { reservationLinks, formEndpoints } from "@/lib/data";
 import type { FormStatus } from "@/types";
 
 const TIME_SLOTS = [
@@ -67,13 +67,13 @@ export function Reservation() {
     setErrors({});
     setStatus("submitting");
     try {
-      const res = await fetch("/api/reservation", {
+      const { name, email, phone, date, time, partySize, message } = parsed.data;
+      const res = await fetch(formEndpoints.reservation, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, phone, date, time, partySize, message }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
+      if (!res.ok) throw new Error("Something went wrong.");
       setStatus("success");
       form.reset();
     } catch (err) {

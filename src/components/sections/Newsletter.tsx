@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { Input } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { newsletterSchema } from "@/lib/validation";
+import { formEndpoints } from "@/lib/data";
 import type { FormStatus } from "@/types";
 
 export function Newsletter() {
@@ -31,13 +32,12 @@ export function Newsletter() {
     setError(null);
     setStatus("submitting");
     try {
-      const res = await fetch("/api/newsletter", {
+      const res = await fetch(formEndpoints.newsletter, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: parsed.data.email }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
+      if (!res.ok) throw new Error("Something went wrong.");
       setStatus("success");
       form.reset();
     } catch (err) {

@@ -15,7 +15,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://cafefolha.example.com";
+const siteUrl = "https://gvishnu21.github.io/Cafe-Website";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -1,6 +1,15 @@
 import type { GalleryImage, MenuCategory, OrderLink, Testimonial } from "@/types";
 import { withVersion } from "@/lib/utils";
 
+// This is a static export (GitHub Pages has no server to run API routes), so
+// form submissions go straight to Formspree instead of a Next.js API route.
+// Create two forms at https://formspree.io (free) and paste their endpoint
+// IDs in here — everything else in the form code already works as-is.
+export const formEndpoints = {
+  reservation: "https://formspree.io/f/REPLACE_WITH_RESERVATION_FORM_ID",
+  newsletter: "https://formspree.io/f/REPLACE_WITH_NEWSLETTER_FORM_ID",
+};
+
 export const site = {
   name: "Cafe Folha",
   tagline: "Continental favorites and Indian classics, all under one roof.",

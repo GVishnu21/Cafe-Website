@@ -10,16 +10,10 @@ const nextConfig: NextConfig = {
   // Never appears in production regardless, but this keeps local dev clean too.
   devIndicators: false,
   images: {
+    // Static export has no server to run the image optimizer, so images are
+    // served as-is. The dangerouslyAllowSVG/CSP/localPatterns options that
+    // only applied to that optimizer route are no longer needed.
     unoptimized: true,
-    // Locally-authored placeholder art only (see scripts/generate-placeholders.mjs).
-    // Safe to allow SVG through the optimizer since we control every source file.
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "attachment",
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    // Allows the ?v= cache-busting query string (see lib/utils withVersion) on
-    // local /public/images assets, so replacing a file's content forces
-    // browsers to fetch the new bytes instead of serving a stale cached copy.
-    localPatterns: [{ pathname: "/images/**" }],
   },
 };
 
