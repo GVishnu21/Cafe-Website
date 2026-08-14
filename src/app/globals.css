@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Palette matches the Cafe Folha logo: navy, gold, cream */
+  --color-cream: #f6f1e3;
+  --color-cream-soft: #ece2c8;
+  --color-paper: #fffcf5;
+  --color-navy: #14213d;
+  --color-navy-700: #1f2e52;
+  --color-navy-500: #3c4c70;
+  --color-gold: #b8935b;
+  --color-gold-600: #96753f;
+  --color-sage: #5f7a5b;
+  --color-sage-600: #4a6147;
+  --color-cloud: #8a8a7a;
+  --color-rust: #a64b3c;
+  --color-rust-600: #8a3c30;
+
+  --bg: var(--color-cream);
+  --bg-elevated: var(--color-paper);
+  --fg: var(--color-navy);
+  --fg-muted: var(--color-navy-500);
+  --border: color-mix(in srgb, var(--color-navy) 14%, transparent);
+  --accent: var(--color-gold);
+  --accent-contrast: var(--color-navy);
+  --focus-ring-color: var(--color-navy);
+}
+
+.dark {
+  --bg: #0e1626;
+  --bg-elevated: #16213d;
+  --fg: #f3eedd;
+  --fg-muted: #b9c0d1;
+  --border: color-mix(in srgb, #ffffff 14%, transparent);
+  --accent: var(--color-gold);
+  --accent-contrast: #14213d;
+  --focus-ring-color: var(--color-gold);
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-paper: var(--color-paper);
+  --color-navy: var(--color-navy);
+  --color-navy-700: var(--color-navy-700);
+  --color-navy-500: var(--color-navy-500);
+  --color-gold: var(--color-gold);
+  --color-gold-600: var(--color-gold-600);
+  --color-sage: var(--color-sage);
+  --color-sage-600: var(--color-sage-600);
+  --color-cloud: var(--color-cloud);
+  --color-rust: var(--color-rust);
+  --color-rust-600: var(--color-rust-600);
+
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="gy0jd8e" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F2E52"/>
+      <stop offset="1" stop-color="#14213D"/>
+    </linearGradient>
+    <pattern id="py0jd8e" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="21" cy="21" r="1.2" fill="white" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#gy0jd8e)"/>
+  <rect width="1920" height="1080" fill="url(#py0jd8e)"/>
+  
+  <text x="960" y="1058" text-anchor="middle" font-family="Arial, sans-serif" font-size="21.6" fill="white" fill-opacity="0.38" letter-spacing="0.5">PLACEHOLDER — Hero: wide shot of espresso bar &amp; cafe interior</text>
+</svg>
